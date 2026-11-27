@@ -1,8 +1,8 @@
 # The Homebrew cask, as `scripts/release.sh X.Y.Z --publish` writes it into the tap
 # (github.com/toni1703/homebrew-termhint, Casks/termhint.rb) with the version and checksum filled in.
 cask "termhint" do
-  version "1.5.0"
-  sha256 "278e48ce56fd1765bf5d0c6e3e3baef132688c1e5fc3d1bec7fed84e53e44e6d"
+  version "1.5.1"
+  sha256 "24e1ca8459ec9d1a520bcc2894980d8e6ecca6c0f103fc7cd02ad6013531dfd7"
 
   url "https://downloads.termhint.com/Termhint-#{version}.dmg"
   name "Termhint"
