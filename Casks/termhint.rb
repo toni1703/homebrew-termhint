@@ -1,8 +1,8 @@
 # The Homebrew cask, as `scripts/release.sh X.Y.Z --publish` writes it into the tap
-# (github.com/toni1703/homebrew-termhint, Casks/termhint.rb) with 1.4.2 and c63f78523bc9bff77eb43887969448f75a75cff307b58dce820ab0aae2e5f1e9 filled in.
+# (github.com/toni1703/homebrew-termhint, Casks/termhint.rb) with the version and checksum filled in.
 cask "termhint" do
-  version "1.4.2"
-  sha256 "c63f78523bc9bff77eb43887969448f75a75cff307b58dce820ab0aae2e5f1e9"
+  version "1.5.0"
+  sha256 "278e48ce56fd1765bf5d0c6e3e3baef132688c1e5fc3d1bec7fed84e53e44e6d"
 
   url "https://downloads.termhint.com/Termhint-#{version}.dmg"
   name "Termhint"
@@ -19,10 +19,15 @@ cask "termhint" do
 
   app "Termhint.app"
 
+  # Only quit: Homebrew runs an uninstall `script:` on `brew reinstall` and `brew upgrade` too, where
+  # `termhint uninstall --all` would undo a working install, so the caveat asks for the Uninstall.
   uninstall quit: "dev.termhint.Termhint"
 
+  # Not the fonts Termhint installed (~/Library/Fonts) nor the trial's keychain item (docs/adr/0009).
   zap trash: [
     "~/.cache/termhint",
+    "~/.config/termhint",
+    "~/.local/share/termhint/runtimes",
     "~/Library/Application Support/Termhint",
     "~/Library/Caches/dev.termhint.Termhint",
     "~/Library/HTTPStorages/dev.termhint.Termhint",
@@ -30,9 +35,8 @@ cask "termhint" do
   ]
 
   caveats <<~EOS
-    Termhint adds a block to ~/.zshrc (and ~/.bashrc if you chose bash) and may change your
-    terminals' color and font settings. Before `brew uninstall --cask termhint`, run:
-      termhint uninstall --all
-    Installed language versions stay in ~/.local/share/termhint and settings in ~/.config/termhint.
+    To remove Termhint, use Uninstall Termhint… in Settings → App, which runs brew itself, or run
+    `termhint uninstall --all` before `brew uninstall --cask termhint`. The fonts Termhint
+    installed stay: remove them in Font Book.
   EOS
 end
